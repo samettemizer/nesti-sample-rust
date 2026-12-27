@@ -3,7 +3,7 @@ use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 use serde_json::json;
 
-use crate::http::handlers::{auth, users};
+use crate::http::handlers::{auth, notes, users};
 
 pub fn routes(route: &mut Router) {
     route.get("/version", async || Json(json!({ "laravel": laravel::VERSION })));
@@ -14,5 +14,7 @@ pub fn routes(route: &mut Router) {
     route.middleware(Authenticate).group(|route| {
         route.post("/logout", auth::destroy);
         route.get("/users", users::index);
+        route.get("/notes", notes::index);
+        route.post("/notes", notes::store);
     });
 }
