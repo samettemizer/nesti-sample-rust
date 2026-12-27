@@ -25,6 +25,15 @@ describe('api', () => {
         expect(fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer secret');
     });
 
+    it('sends a PATCH request with a JSON body and the bearer token', async () => {
+        const fetch = reply(200, { data: { id: 7, done: true } });
+        vi.stubGlobal('fetch', fetch);
+        const result = await api.patch('/todos/7', { done: true });
+        expect(fetch).toHaveBeenCalledWith('/api/todos/7', expect.objectContaining({ method: 'PATCH', body: JSON.stringify({ done: true }) }));
+        expect(fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer secret');
+        expect(result.data.done).toBe(true);
+    });
+
     it('clears storage and dispatches auth:expired on 401', async () => {
         localStorage.setItem('auth_user', '{}');
         vi.stubGlobal('fetch', reply(401, { message: 'Unauthenticated.' }));
