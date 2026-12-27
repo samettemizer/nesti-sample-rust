@@ -10,6 +10,11 @@ const model = ref([
                 label: 'Dashboard',
                 icon: 'pi pi-fw pi-home',
                 to: '/'
+            },
+            {
+                label: 'Announcements',
+                icon: 'pi pi-fw pi-megaphone',
+                to: '/announcements'
             }
         ]
     },
