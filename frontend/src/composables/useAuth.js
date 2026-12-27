@@ -35,5 +35,11 @@ export function useAuth() {
         await router.push({ name: 'login' });
     }
 
-    return { user, isAuthenticated, login, logout };
+    async function updateProfile(name) {
+        const updated = await api.patch('/profile', { name });
+        localStorage.setItem('auth_user', JSON.stringify(updated));
+        user.value = updated;
+    }
+
+    return { user, isAuthenticated, login, logout, updateProfile };
 }
