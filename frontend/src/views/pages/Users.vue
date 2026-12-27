@@ -5,10 +5,12 @@ import { computed, onMounted, ref } from 'vue';
 const ROWS = 10;
 const users = ref([]);
 const total = ref(0);
+const loaded = ref(false);
 const loading = ref(false);
 const error = ref('');
 
 const hasRoles = computed(() => users.value.some((row) => Array.isArray(row.roles)));
+const totalLabel = computed(() => `${total.value} ${total.value === 1 ? 'user' : 'users'}`);
 
 async function load(page = 1) {
     loading.value = true;
@@ -17,6 +19,7 @@ async function load(page = 1) {
         const result = await api.get(`/users?page=${page}&per_page=${ROWS}`);
         users.value = result.data;
         total.value = result.meta.total;
+        loaded.value = true;
     } catch (exc) {
         error.value = exc.message;
     } finally {
@@ -32,6 +35,7 @@ onMounted(() => load());
         <template #title>Users</template>
         <template #content>
             <Message v-if="error" severity="error" class="mb-4">{{ error }}</Message>
+            <div v-if="loaded" class="mb-4 text-muted-color" data-testid="users-total">{{ totalLabel }}</div>
             <DataTable :value="users" lazy paginator :rows="ROWS" :totalRecords="total" :loading="loading" dataKey="id" @page="load($event.page + 1)">
                 <template #empty>No users found.</template>
                 <Column field="id" header="ID" />
