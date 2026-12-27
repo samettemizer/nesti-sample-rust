@@ -1,7 +1,27 @@
 use laravel::time::Timestamp;
 use serde::Serialize;
 
-use crate::models::User;
+use crate::models::{Bookmark, User};
+
+/// The bookmark fields the API exposes.
+#[derive(Serialize)]
+pub struct BookmarkResource {
+    id: u64,
+    title: String,
+    url: String,
+    created_at: Timestamp,
+}
+
+impl From<Bookmark> for BookmarkResource {
+    fn from(bookmark: Bookmark) -> Self {
+        Self {
+            id: bookmark.id,
+            title: bookmark.title,
+            url: bookmark.url,
+            created_at: bookmark.created_at,
+        }
+    }
+}
 
 /// The user fields the API exposes.
 #[derive(Serialize)]
