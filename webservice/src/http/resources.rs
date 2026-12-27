@@ -1,7 +1,27 @@
 use laravel::time::Timestamp;
 use serde::Serialize;
 
-use crate::models::User;
+use crate::models::{Contact, User};
+
+/// The contact fields the API exposes.
+#[derive(Serialize)]
+pub struct ContactResource {
+    id: u64,
+    name: String,
+    email: String,
+    created_at: Timestamp,
+}
+
+impl From<Contact> for ContactResource {
+    fn from(contact: Contact) -> Self {
+        Self {
+            id: contact.id,
+            name: contact.name,
+            email: contact.email,
+            created_at: contact.created_at,
+        }
+    }
+}
 
 /// The user fields the API exposes.
 #[derive(Serialize)]
