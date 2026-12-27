@@ -12,3 +12,14 @@ async fn the_database_seeder_creates_the_demo_accounts_once(app: Application) {
         .await;
     app.assert_database_count("users", 25).await;
 }
+
+#[laravel::test]
+async fn the_database_seeder_creates_the_demo_announcements_once(app: Application) {
+    app.seed(seeders::database).await;
+    app.seed(seeders::database).await;
+
+    app.assert_database_has("announcements", json!({ "title": "Welcome to the admin panel" }))
+        .await;
+    app.assert_database_count("announcements", 3).await;
+    app.assert_database_count("users", 25).await;
+}
